@@ -1,5 +1,4 @@
 import childProcess from "node:child_process";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -51,6 +50,7 @@ import {
 } from "./project-skills.js";
 import {
   createEmptyProjectInstallState,
+  catalogMatchesTrackedSkill,
   createProjectSkillInstallStateEntry,
   getProjectInstallStateFilePath,
   inspectProjectSkillReplaceSafety,
@@ -92,10 +92,6 @@ function startTiming() {
 
 function durationInMilliseconds(startTime) {
   return Number(process.hrtime.bigint() - startTime) / 1e6;
-}
-
-function computeFileSha256(filePath) {
-  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 
 function safeRealPath(targetPath) {
@@ -465,7 +461,7 @@ function inspectProjectSurface({
   } else if (repoStatus === "adoption-required") {
     nextSteps.push("Run `vasir repair` in this repo to bring the existing `.agents/skills` tree under Vasir management.");
   } else if (repoStatus === "not-initialized") {
-    nextSteps.push("Run `vasir init` in this repo to install Tier A skills, then `vasir add --tier B` or `vasir add --group <name> --replace` to expand it.");
+    nextSteps.push("Run `vasir init` in this repo to install Tier A skills, then `vasir add --tier B` or `vasir add --group <name>` to expand it.");
   } else if ((syncPlan?.updatedSkillNames.length ?? 0) > 0 || (syncPlan?.installedSkillNames.length ?? 0) > 0) {
     nextSteps.push("Run `vasir update --dry-run`, then `vasir update`, to refresh the tracked skills in this repo.");
   } else {
@@ -643,18 +639,7 @@ function classifyManagedSkillUpdates({
     }
 
     const sourceSkillDirectory = path.join(globalCatalogDirectory, catalogSkillEntry.path);
-    const sourceRelativeFilePaths = listSkillFiles(sourceSkillDirectory).sort();
-    const trackedRelativeFilePaths = [...safetyInspection.trackedSkillEntry.managedFiles].sort();
-    const fileSetMatches =
-      sourceRelativeFilePaths.length === trackedRelativeFilePaths.length &&
-      sourceRelativeFilePaths.every((relativeFilePath, index) => relativeFilePath === trackedRelativeFilePaths[index]);
-    const hashMatches =
-      fileSetMatches &&
-      sourceRelativeFilePaths.every(
-        (relativeFilePath) =>
-          computeFileSha256(path.join(sourceSkillDirectory, relativeFilePath)) ===
-            safetyInspection.trackedSkillEntry.fileHashes[relativeFilePath]
-      );
+    const hashMatches = catalogMatchesTrackedSkill(sourceSkillDirectory, safetyInspection.trackedSkillEntry);
 
     planEntries.push({
       skillName,
@@ -1971,7 +1956,7 @@ async function runInit({
         kind: "info",
         text: "Next",
         detail: projectInitialized
-          ? "Browse `vasir skills`, expand with `vasir add --tier B` or `vasir add --group <name> --replace`, and run `vasir update` to keep tracked skills current."
+          ? "Browse `vasir skills`, expand with `vasir add --tier B` or `vasir add --group <name>`, and run `vasir update` to keep tracked skills current."
           : "Run `vasir update` later in this repo to keep the tracked skills current."
       })
     );
@@ -3712,6 +3697,7 @@ async function runAdd({
     agentsProfileName: agentsSelection.profileName,
     catalogProvenance: catalogState,
     trackingMode: tracksFullCatalog ? "all" : "selected",
+    skipIdenticalSkills: !replaceExistingSkills,
     replaceExistingSkills,
     projectRootDirectory,
     currentWorkingDirectory,
@@ -3737,6 +3723,9 @@ async function runAdd({
           text: `${actionVerb} ${installedSkillName}`
         })
       );
+    }
+    for (const name of installResult.unchangedSkillNames) {
+      renderedLines.push(ui.formatStatusLine({ kind: "info", text: `Already installed ${name}` }));
     }
     renderedLines.push(
       ui.formatStatusLine({
@@ -3826,6 +3815,7 @@ async function runAdd({
     projectConfigFilePath: installResult.projectPaths.projectConfigFilePath,
     projectSkillsDirectory: installResult.projectPaths.projectSkillsDirectory,
     installedSkills: installResult.installedSkillNames,
+    unchangedSkills: installResult.unchangedSkillNames,
     replacedSkills: installResult.replacedSkillNames,
     agentsFilePath: installResult.agentsFilePath,
     claudeFilePath: installResult.claudeFilePath,

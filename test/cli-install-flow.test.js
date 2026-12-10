@@ -1249,7 +1249,7 @@ test("add --replace refuses to overwrite a manual untracked project skill", asyn
   assert.match(replaceCommandOutput.readStderr(), /PROJECT_SKILL_UNTRACKED/);
 });
 
-test("add refuses to overwrite an existing project skill", async () => {
+test("add skips an identical project skill", async () => {
   const { repositoryUrl } = createFixtureRepository();
   const homeDirectory = createTemporaryDirectory();
   const projectDirectory = createTemporaryDirectory();
@@ -1270,8 +1270,8 @@ test("add refuses to overwrite an existing project skill", async () => {
     repositoryUrl,
     ...secondCommandOutput
   });
-  assert.equal(secondStatusCode, 1);
-  assert.match(secondCommandOutput.readStderr(), /Project skill already exists/);
+  assert.equal(secondStatusCode, 0);
+  assert.match(secondCommandOutput.readStdout(), /Already installed react/);
 });
 
 test("add --replace refreshes an unmodified existing project skill from the global catalog", async () => {
@@ -1300,6 +1300,16 @@ test("add --replace refreshes an unmodified existing project skill from the glob
     ...updateCommandOutput
   });
   assert.equal(updateStatusCode, 0);
+
+  const staleCopyOutput = captureCommandWriters();
+  const staleCopyStatus = await runCommandLine(["node", "vasir", "add", "react"], {
+    homeDirectory,
+    currentWorkingDirectory: projectDirectory,
+    repositoryUrl,
+    ...staleCopyOutput
+  });
+  assert.equal(staleCopyStatus, 1);
+  assert.match(staleCopyOutput.readStderr(), /PROJECT_SKILL_EXISTS/);
 
   const replaceCommandOutput = captureCommandWriters();
   const replaceStatusCode = await runCommandLine(["node", "vasir", "add", "react", "--replace"], {

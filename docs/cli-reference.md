@@ -163,7 +163,7 @@ vasir diff --repo-root packages/web
   - Inside an already managed repo: refresh the existing selected or full-catalog tracking policy without pruning skills or adding unrelated groups.
 - Notes:
   - Vasir copies the catalog from the installed package bundle by default.
-  - Expand after init with `vasir add --group frontend --replace`, `vasir add --group backend --replace`, `vasir add --group llm-tools --replace`, or individual skill IDs. Use `vasir add all --replace` to explicitly select the full catalog after init; local edits still block replacement.
+  - Expand after init with `vasir add --group frontend`, `vasir add --group backend`, `vasir add --group llm-tools`, or individual skill IDs. Use `vasir add all` to explicitly select the full catalog after init; local edits still block replacement.
   - If the global cache is dirty or contains manual files, `init` moves it aside to `~/.agents/vasir.dirty-backup.<timestamp>` and rebuilds a clean cache.
   - Pass `--repo-root <path>` when you want to initialize a nested package or subproject explicitly.
 
@@ -237,16 +237,16 @@ Named groups are a shortcut for selecting skills. Repeated `--group` flags combi
 npm exec -- vasir groups
 npm exec -- vasir groups gamedev
 npm exec -- vasir groups --json
-npm exec -- vasir add --group backend --group frontend --replace --repo-root /path/to/project
-npm exec -- vasir add --group gamedev --replace --repo-root /path/to/project
-npm exec -- vasir add --group backend --group frontend --group gamedev --replace --repo-root /path/to/project
-npm exec -- vasir add code-auditing --group frontend --replace --repo-root /path/to/project
+npm exec -- vasir add --group backend --group frontend --repo-root /path/to/project
+npm exec -- vasir add --group gamedev --repo-root /path/to/project
+npm exec -- vasir add --group backend --group frontend --group gamedev --repo-root /path/to/project
+npm exec -- vasir add code-auditing --group frontend --repo-root /path/to/project
 npm exec -- vasir add --group frontend --agents-profile frontend --replace --repo-root /path/to/project
 ```
 
-Groups expand to tracked individual skill snapshots when you run `add`. Later `update` refreshes the tracked skills; editing a group definition does not automatically install new group members. To select current members when some are already installed, run `npm exec -- vasir add --group <name> --replace --repo-root /path/to/project`. Replacement succeeds for unchanged tracked files; local edits still block replacement. Use `update` for routine refreshes. `remove` remains per-skill. `all` cannot be combined with tiers, groups, or individual skills.
+Groups expand to tracked individual skill snapshots when you run `add`. Later `update` refreshes the tracked skills; editing a group definition does not automatically install new group members. To select current members when some are already installed, run `npm exec -- vasir add --group <name> --repo-root /path/to/project`. Identical tracked files are skipped. Use `update` for routine refreshes. `remove` remains per-skill. `all` cannot be combined with tiers, groups, or individual skills.
 
-For a globally installed CLI, use the same commands directly: `vasir groups` and `vasir add --group backend --group frontend --replace --repo-root /path/to/project`.
+For a globally installed CLI, use the same commands directly: `vasir groups` and `vasir add --group backend --group frontend --repo-root /path/to/project`.
 
 Group definitions live in the repository's root `skill-groups.json`. To add a named group, add a key under `groups` with a `description` and a `skills` array of canonical IDs from the catalog; to edit a group, change those fields. Keep `schemaVersion: 1`, use lowercase hyphenated group names, and list each member once. The CLI validates definitions against the bundled registry before installing. This changes selection metadata without editing any skill content. Verify the lockfile with `npm ci`, inspect definitions with `node bin/vasir.js groups`, and use `npm pack` to create an archive. Update the documented memberships and regenerate the public review catalog when changing group definitions.
 
@@ -254,15 +254,15 @@ Fresh `vasir init` installs the 20 Tier A skills. Groups organize domains; tiers
 
 | Group | Skills | Install |
 | --- | ---: | --- |
-| `software-development` | 18 | `vasir add --group software-development --replace` |
-| `frontend` | 15 | `vasir add --group frontend --replace` |
-| `backend` | 12 | `vasir add --group backend --replace` |
-| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation --replace` |
-| `design` | 7 | `vasir add --group design --replace` |
-| `llm-tools` | 8 | `vasir add --group llm-tools --replace` |
-| `gamedev` | 29 | `vasir add --group gamedev --replace` |
+| `software-development` | 18 | `vasir add --group software-development` |
+| `frontend` | 15 | `vasir add --group frontend` |
+| `backend` | 12 | `vasir add --group backend` |
+| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation` |
+| `design` | 7 | `vasir add --group design` |
+| `llm-tools` | 8 | `vasir add --group llm-tools` |
+| `gamedev` | 29 | `vasir add --group gamedev` |
 
-Use `--replace` when expanding an existing install: unchanged tracked files can be refreshed, while local edits block replacement. On a fresh project, `vasir add --group <name>` selects only that group without first installing Tier A.
+Adding a group installs its missing skills and skips tracked copies that match the catalog. Local edits block the add before any skills are copied. On a fresh project, `vasir add --group <name>` selects only that group without first installing Tier A.
 
 See [installation and defaults](installation.md) for exact Tier A membership.
 
@@ -272,12 +272,12 @@ See [installation and defaults](installation.md) for exact Tier A membership.
 
 ```sh
 vasir add --tier A
-vasir add --tier B --replace
+vasir add --tier B
 vasir add --tier C
-vasir add --tier A --tier B --group frontend --replace
+vasir add --tier A --tier B --group frontend
 ```
 
-Tier selection preserves other installed skills and uses the same concrete tracking snapshots and `--replace` safeguards as group selection. Like other selective adds, a tier add switches existing full-catalog tracking to selected-skill tracking; use `vasir add all --replace` to enroll in full-catalog tracking again. Re-adding a tier enrolls its current members; `update` does not expand the tier automatically. Empty tier selections in custom catalogs fail when the combined selection contains no skills. Fresh `init` continues to select Tier A, while existing-project init preserves tracking. See [tier installation](installation.md#install-tiers).
+Tier selection preserves other installed skills and uses the same concrete tracking snapshots and `--replace` safeguards as group selection. Like other selective adds, a tier add switches existing full-catalog tracking to selected-skill tracking; use `vasir add all` to enroll in full-catalog tracking again. Re-adding a tier enrolls its current members; `update` does not expand the tier automatically. Empty tier selections in custom catalogs fail when the combined selection contains no skills. Fresh `init` continues to select Tier A, while existing-project init preserves tracking. See [tier installation](installation.md#install-tiers).
 
 - Purpose: copy individual skills or the deduplicated union of selected groups and tiers into the current repo root.
 - Result:
@@ -303,7 +303,7 @@ Examples:
 ```bash
 vasir add design-building-frontend-interfaces
 vasir add all
-vasir add --group backend --group frontend --replace --repo-root /path/to/project
+vasir add --group backend --group frontend --repo-root /path/to/project
 vasir add --group frontend --agents-profile frontend --replace --repo-root /path/to/project
 vasir add design-building-frontend-interfaces --agents-profile frontend
 vasir add code-fixing-bugs testing-enforcing-mandate
@@ -646,7 +646,7 @@ Success envelope:
 - `catalogSourceDirectory`, `trackingMode`, `requestedSkills`, `hasDiff`, `hasBlockedSkills`, and `skills[]` for `diff`
 - `projectRootDirectory`, `projectConfigFilePath`, `projectSkillsDirectory`, `updatedSkills`, `agentsFilePath`, `claudeFilePath`, `wroteAgentsFile`, and `wroteClaudeFile` for repo-local `init` and `update`
 - `skills` for `list`
-- `projectRootDirectory`, `projectConfigFilePath`, `projectSkillsDirectory`, `selectedGroups`, `selectedTiers`, `installedSkills`, `replacedSkills`, `agentsFilePath`, `claudeFilePath`, `wroteAgentsFile`, and `wroteClaudeFile` for `add`; `selectedTiers` contains unique uppercase tier letters in request order
+- `projectRootDirectory`, `projectConfigFilePath`, `projectSkillsDirectory`, `selectedGroups`, `selectedTiers`, `installedSkills`, `unchangedSkills`, `replacedSkills`, `agentsFilePath`, `claudeFilePath`, `wroteAgentsFile`, and `wroteClaudeFile` for `add`; `selectedTiers` contains unique uppercase tier letters in request order
 - `subcommand`, `agentsFilePath`, `claudeFilePath`, `profile`, `wroteAgentsFile`, and `wroteClaudeFile` for `agents init`
 - `subcommand`, `agentsFilePath`, `claudeFilePath`, `profile`, `profileSource`, `purposeSource`, `nonobviousFilePath`, `wroteAgentsFile`, `wroteClaudeFile`, `wroteNonobviousFile`, `routingLines[]`, `modelRouting`, `modelRoutingSources[]`, and `issues[]` for `agents sync`
 - `projectRootDirectory`, `projectConfigFilePath`, `projectSkillsDirectory`, `adoptedSkills`, and `skippedSkills` for `adopt`

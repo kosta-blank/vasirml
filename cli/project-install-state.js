@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { VasirCliError } from "./cli-error.js";
+import { listSkillFiles } from "./skill-metadata.js";
 import { REPLACE_SAFETY_TROUBLESHOOTING_DOCS_REF } from "./docs-ref.js";
 
 const PROJECT_INSTALL_STATE_SCHEMA_VERSION = 3;
@@ -116,6 +117,13 @@ function pruneMissingSkillEntries(projectInstallState, projectPaths) {
 
 function computeFileSha256(filePath) {
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+}
+
+export function catalogMatchesTrackedSkill(sourceDirectory, trackedSkillEntry) {
+  const files = listSkillFiles(sourceDirectory).sort();
+  return files.length === trackedSkillEntry.managedFiles.length &&
+    files.every((file, index) => file === trackedSkillEntry.managedFiles[index] &&
+      computeFileSha256(path.join(sourceDirectory, file)) === trackedSkillEntry.fileHashes[file]);
 }
 
 function listRelativeFilePathsRecursively(rootDirectory, currentDirectory = rootDirectory) {

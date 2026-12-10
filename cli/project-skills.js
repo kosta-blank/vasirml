@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isDeepStrictEqual } from "node:util";
 
 import { assertSupportedAgentsProfile, initializeProjectAgentsFile } from "./agents.js";
 import { VasirCliError } from "./cli-error.js";
@@ -14,6 +15,7 @@ import { buildProjectPaths } from "./path-layout.js";
 import { createTrackingProjectConfig, readProjectConfig, writeProjectConfig } from "./project-config.js";
 import {
   assertProjectSkillReplaceSafety,
+  catalogMatchesTrackedSkill,
   createEmptyProjectInstallState,
   createProjectSkillInstallStateEntry,
   readProjectInstallState,
@@ -48,15 +50,15 @@ function writeTrackingPolicy({
   }
 
   const existingProjectConfig = readProjectConfig({ projectPaths });
-  writeProjectConfig({
-    projectPaths,
-    projectConfig: createTrackingProjectConfig({
-      trackingMode,
-      selectedSkillNames: trackingMode === "selected" ? trackedSkillNames : [],
-      existingProjectConfig,
-      agentsProfileName
-    })
+  const projectConfig = createTrackingProjectConfig({
+    trackingMode,
+    selectedSkillNames: trackingMode === "selected" ? trackedSkillNames : [],
+    existingProjectConfig,
+    agentsProfileName
   });
+  if (!isDeepStrictEqual(existingProjectConfig, projectConfig)) {
+    writeProjectConfig({ projectPaths, projectConfig });
+  }
 }
 
 function copySkillDirectory({
@@ -99,6 +101,7 @@ export function installSkillsIntoProject({
   initializeAgentsFile = true,
   catalogProvenance = null,
   trackingMode = null,
+  skipIdenticalSkills = false,
   replaceExistingSkills = false,
   projectRootDirectory = null,
   currentWorkingDirectory = process.cwd(),
@@ -127,6 +130,7 @@ export function installSkillsIntoProject({
 
   const skillEntriesByName = new Map(registry.skills.map((skillEntry) => [skillEntry.name, skillEntry]));
   const seenSkillNames = new Set();
+  const unchangedSkills = new Set();
 
   for (const skillName of skillNames) {
     if (seenSkillNames.has(skillName)) {
@@ -153,6 +157,13 @@ export function installSkillsIntoProject({
 
     const targetSkillDirectory = path.join(projectPaths.projectSkillsDirectory, skillName);
     if (fs.existsSync(targetSkillDirectory) && !replaceExistingSkills) {
+      if (skipIdenticalSkills && projectInstallState.skills[skillName]) {
+        assertProjectSkillReplaceSafety({ projectInstallState, skillName, targetSkillDirectory });
+        if (catalogMatchesTrackedSkill(path.join(globalCatalogDirectory, skillEntry.path), projectInstallState.skills[skillName])) {
+          unchangedSkills.add(skillName);
+          continue;
+        }
+      }
       throw new VasirCliError({
         code: "PROJECT_SKILL_EXISTS",
         message: `Project skill already exists: ${targetSkillDirectory}`,
@@ -187,6 +198,7 @@ export function installSkillsIntoProject({
   const replacedSkillNames = [];
 
   for (const skillName of skillNames) {
+    if (unchangedSkills.has(skillName)) continue;
     const skillEntry = skillEntriesByName.get(skillName);
 
     const sourceSkillDirectory = path.join(globalCatalogDirectory, skillEntry.path);
@@ -254,13 +266,14 @@ export function installSkillsIntoProject({
     projectPaths,
     trackingMode,
     trackedSkillNames: Object.keys(projectInstallState.skills),
-    agentsProfileName: agentsInitialization.profile ?? undefined
+    agentsProfileName: agentsInitialization.wroteAgentsFile ? agentsInitialization.profile : undefined
   });
 
   return {
     projectPaths,
     installedSkillNames,
     replacedSkillNames,
+    unchangedSkillNames: [...unchangedSkills],
     agentsFilePath: agentsInitialization.agentsFilePath,
     claudeFilePath: agentsInitialization.claudeFilePath,
     agentsProfile: agentsInitialization.profile,
