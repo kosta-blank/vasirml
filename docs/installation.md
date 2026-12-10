@@ -46,18 +46,18 @@ These commands work in macOS Terminal and Windows PowerShell:
 | B: occasional | 18 | `vasir add --tier B` |
 | C: game development | 29 | `vasir add --tier C` |
 
-Use `--replace` when the selection includes skills already installed, including Tier A after `init`. Unchanged tracked copies can be refreshed; locally edited copies remain protected. For example:
+Add tiers directly after `init`. Vasir skips identical tracked skills and protects local edits. For example:
 
 ```sh
-vasir add --tier A --replace
-vasir add --tier A --tier B --replace
-vasir add --tier A --group backend --replace
-vasir add --tier B design-building-frontend-interfaces --replace
+vasir add --tier A
+vasir add --tier A --tier B
+vasir add --tier A --group backend
+vasir add --tier B design-building-frontend-interfaces
 ```
 
 Repeat `--tier` for each tier; lowercase letters also work. Tiers, groups, and individual skills combine into one deduplicated selection in argument order. `--tier` is supported only by `add`; `all` cannot be combined with tiers, groups, or individual IDs.
 
-The tier definition comes from `skill-priorities.json`. Adding a tier retains other installed skills and tracks a snapshot of its current members. `vasir update` refreshes tracked skills; it does not automatically enroll future tier members. Add the tier again to select its latest members. Even selecting all three tiers uses snapshot tracking; `vasir add all --replace` explicitly enables full-catalog tracking in an existing install. Like other selective adds, adding a tier switches an existing full-catalog tracker to selected-skill tracking while retaining its installed IDs.
+The tier definition comes from `skill-priorities.json`. Adding a tier retains other installed skills and tracks a snapshot of its current members. `vasir update` refreshes tracked skills; it does not automatically enroll future tier members. Add the tier again to select its latest members. Even selecting all three tiers uses snapshot tracking; `vasir add all` explicitly enables full-catalog tracking in an existing install. Like other selective adds, adding a tier switches an existing full-catalog tracker to selected-skill tracking while retaining its installed IDs.
 
 ## Install groups
 
@@ -65,20 +65,20 @@ Fresh `vasir init` installs the 20 Tier A skills. Groups organize domains; tiers
 
 | Group | Skills | Install |
 | --- | ---: | --- |
-| `software-development` | 18 | `vasir add --group software-development --replace` |
-| `frontend` | 15 | `vasir add --group frontend --replace` |
-| `backend` | 12 | `vasir add --group backend --replace` |
-| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation --replace` |
-| `design` | 7 | `vasir add --group design --replace` |
-| `llm-tools` | 8 | `vasir add --group llm-tools --replace` |
-| `gamedev` | 29 | `vasir add --group gamedev --replace` |
+| `software-development` | 18 | `vasir add --group software-development` |
+| `frontend` | 15 | `vasir add --group frontend` |
+| `backend` | 12 | `vasir add --group backend` |
+| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation` |
+| `design` | 7 | `vasir add --group design` |
+| `llm-tools` | 8 | `vasir add --group llm-tools` |
+| `gamedev` | 29 | `vasir add --group gamedev` |
 
-Use `--replace` when expanding an existing install: unchanged tracked files can be refreshed, while local edits block replacement. On a fresh project, `vasir add --group <name>` selects only that group without first installing Tier A.
+Adding a group installs its missing skills and skips tracked copies that match the catalog. Local edits block the add before any skills are copied. On a fresh project, `vasir add --group <name>` selects only that group without first installing Tier A.
 
 Combine groups and inspect their contents:
 
 ```sh
-vasir add --group backend --group frontend --replace
+vasir add --group backend --group frontend
 vasir groups backend
 vasir skills backend
 ```
@@ -117,10 +117,10 @@ Tier B contains 18 occasional skills, including security review; install it with
 Init preserves an existing selection. To add the current Tier A snapshot explicitly:
 
 ```sh
-vasir add --tier A --replace
+vasir add --tier A
 ```
 
-This retains other installed skills. Use `vasir remove <skill>` for deliberate removal, or `vasir add all --replace` to opt into the entire catalog.
+This retains other installed skills. Use `vasir remove <skill>` for deliberate removal, or `vasir add all` to opt into the entire catalog.
 
 ## Remove Vasir from projects
 

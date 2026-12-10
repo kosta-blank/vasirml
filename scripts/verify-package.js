@@ -255,8 +255,9 @@ try {
     saveJson(configFile, config);
     const configBefore = hash(configFile);
     const rootBefore = [hash(path.join(groupProject, "AGENTS.md")), hash(path.join(groupProject, "CLAUDE.md"))];
-    const duplicate = cliJson("group-repeat-needs-replace", ["add", "--group", "backend", "--group", "frontend"], groupProject, 1);
-    assert.equal(duplicate.code, "PROJECT_SKILL_EXISTS");
+    const duplicate = cliJson("group-repeat-skips-identical", ["add", "--group", "backend", "--group", "frontend"], groupProject);
+    assert.deepEqual(duplicate.unchangedSkills, backendFrontendSkills);
+    assert.deepEqual(duplicate.installedSkills, []);
     assert.equal(hash(configFile), configBefore);
     cliJson("group-safe-refresh", ["add", "--group", "backend", "--group", "frontend", "--replace"], groupProject);
     assert.deepEqual(JSON.parse(fs.readFileSync(configFile, "utf8")).agents.modelRouting, config.agents.modelRouting);

@@ -154,15 +154,15 @@ Fresh `vasir init` installs the 20 Tier A skills. Use `vasir add --tier A`, `vas
 
 | Group | Skills | Install |
 | --- | ---: | --- |
-| `software-development` | 18 | `vasir add --group software-development --replace` |
-| `frontend` | 15 | `vasir add --group frontend --replace` |
-| `backend` | 12 | `vasir add --group backend --replace` |
-| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation --replace` |
-| `design` | 7 | `vasir add --group design --replace` |
-| `llm-tools` | 8 | `vasir add --group llm-tools --replace` |
-| `gamedev` | 29 | `vasir add --group gamedev --replace` |
+| `software-development` | 18 | `vasir add --group software-development` |
+| `frontend` | 15 | `vasir add --group frontend` |
+| `backend` | 12 | `vasir add --group backend` |
+| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation` |
+| `design` | 7 | `vasir add --group design` |
+| `llm-tools` | 8 | `vasir add --group llm-tools` |
+| `gamedev` | 29 | `vasir add --group gamedev` |
 
-Use `--replace` when expanding an existing install: unchanged tracked files can be refreshed, while local edits block replacement. On a fresh project, `vasir add --group <name>` selects only that group without first installing Tier A.
+Adding a group installs its missing skills and skips tracked copies that match the catalog. Local edits block the add before any skills are copied. On a fresh project, `vasir add --group <name>` selects only that group without first installing Tier A.
 
 ### software-development (18 skills)
 

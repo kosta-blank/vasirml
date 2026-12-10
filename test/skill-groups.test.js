@@ -232,9 +232,10 @@ test("fresh init installs Tier A and reruns preserve selected or all tracking", 
 
   const frontendNames = expectedUnion("frontend");
   const expandedNames = [...new Set([...tierANames, ...frontendNames])];
-  const expanded = await f.invoke(["add", "--group", "frontend", "--replace", "--json"]);
+  const expanded = await f.invoke(["add", "--group", "frontend", "--json"]);
   assert.equal(expanded.exitCode, 0, expanded.stderr);
-  assert.equal(expanded.payload.installedSkills.length, frontendNames.length);
+  assert.deepEqual(expanded.payload.installedSkills, frontendNames.filter(name => !tierANames.includes(name)));
+  assert.deepEqual(expanded.payload.unchangedSkills, frontendNames.filter(name => tierANames.includes(name)));
   assertInstalledBytes(f, expandedNames);
   f.writePriorities({ schemaVersion: 1, tiers: { A: [f.registry.skills[0].name], B: [], C: [] } });
   const selectedRerun = await f.invoke(["init", "--json"]);
@@ -244,10 +245,11 @@ test("fresh init installs Tier A and reruns preserve selected or all tracking", 
   assert.deepEqual(config.tracking.skillNames, [...expandedNames].sort((a, b) => a.localeCompare(b)));
   assert.deepEqual(fs.readdirSync(path.join(f.project, ".agents/skills")).sort(), [...expandedNames].sort());
 
-  const all = await f.invoke(["add", "all", "--replace", "--json"]);
+  const all = await f.invoke(["add", "all", "--json"]);
   assert.equal(all.exitCode, 0, all.stderr);
   const allNames = f.registry.skills.map((skill) => skill.name);
-  assert.deepEqual(all.payload.installedSkills, allNames);
+  assert.deepEqual(all.payload.installedSkills, allNames.filter(name => !expandedNames.includes(name)));
+  assert.deepEqual(all.payload.unchangedSkills, allNames.filter(name => expandedNames.includes(name)));
   const allRerun = await f.invoke(["init", "--json"]);
   assert.equal(allRerun.exitCode, 0, allRerun.stderr);
   config = JSON.parse(fs.readFileSync(path.join(f.project, ".agents/vasir.json"), "utf8"));
@@ -544,9 +546,10 @@ test("tier refresh retains other installed skills and rejects unsafe replacement
 
   const all = await f.invoke(["add", "all", "--json"]);
   assert.equal(all.exitCode, 0, all.stderr);
-  const before = snapshot(f.project);
-  assert.equal((await f.invoke(addTier)).payload.code, "PROJECT_SKILL_EXISTS");
-  assert.deepEqual(snapshot(f.project), before);
+  const repeated = await f.invoke(addTier);
+  assert.equal(repeated.exitCode, 0, repeated.stderr);
+  assert.deepEqual(repeated.payload.unchangedSkills, canonicalPriorities.tiers.B);
+  assert.deepEqual(repeated.payload.installedSkills, []);
   const refreshed = await f.invoke([...addTier, "--replace"]);
   assert.equal(refreshed.exitCode, 0, refreshed.stderr);
   assert.deepEqual(refreshed.payload.replacedSkills, canonicalPriorities.tiers.B);
@@ -577,10 +580,12 @@ test("repeated group add preserves safeguards and safe refresh preserves AGENTS 
   fs.writeFileSync(configPath, JSON.stringify(config));
   const expectedConfig = readProjectConfig({ projectPaths: buildProjectPaths({ currentWorkingDirectory: f.project }) });
   const agentsBytes = fs.readFileSync(path.join(f.project, "AGENTS.md"));
-  const before = snapshot(f.project);
+  const before = snapshot(path.join(f.project, ".agents/skills"));
   const repeated = await f.invoke(["add", "--group", "backend", "--json"]);
-  assert.equal(repeated.payload.code, "PROJECT_SKILL_EXISTS");
-  assert.deepEqual(snapshot(f.project), before);
+  assert.equal(repeated.exitCode, 0, repeated.stderr);
+  assert.deepEqual(repeated.payload.unchangedSkills, expectedUnion("backend"));
+  assert.deepEqual(repeated.payload.installedSkills, []);
+  assert.deepEqual(snapshot(path.join(f.project, ".agents/skills")), before);
   const replaced = await f.invoke(["add", "--group", "backend", "--replace", "--json"]);
   assert.equal(replaced.exitCode, 0, replaced.stderr);
   assert.deepEqual(replaced.payload.replacedSkills, expectedUnion("backend"));
@@ -589,6 +594,9 @@ test("repeated group add preserves safeguards and safe refresh preserves AGENTS 
   const target = path.join(f.project, ".agents/skills", expectedUnion("backend")[0], "SKILL.md");
   fs.appendFileSync(target, "\nLocal customization\n");
   const modified = snapshot(f.project);
+  const overlap = await f.invoke(["add", "--group", "frontend", "--group", "backend", "--json"]);
+  assert.equal(overlap.payload.code, "PROJECT_SKILL_MODIFIED");
+  assert.deepEqual(snapshot(f.project), modified);
   const blocked = await f.invoke(["add", "--group", "backend", "--replace", "--json"]);
   assert.equal(blocked.payload.code, "PROJECT_SKILL_MODIFIED");
   assert.deepEqual(snapshot(f.project), modified);
