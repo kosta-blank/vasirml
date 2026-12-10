@@ -2,7 +2,7 @@
   "kind": "catalogManifest",
   "schemaVersion": 1,
   "packageVersion": "0.1.0-ml",
-  "sourceHash": "be2b057adf6f9a1a341aa2077235728deb9bb7680a7dbf19a239531a19e6f6f9",
+  "sourceHash": "4a45a44cc0df4e8a1e84a2135513fa6a14ef8282cec163f56f0790531e22c774",
   "includedRoots": [
     "registry.json",
     ".agents/skills",

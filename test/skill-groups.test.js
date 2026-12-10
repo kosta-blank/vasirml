@@ -141,24 +141,24 @@ test("groups lists definitions and unions read-only, independent of cwd", async 
   assert.deepEqual(snapshot(f.project), beforeProject);
 });
 
-test("the seven groups and priority tiers cover all 67 canonical skills", () => {
+test("the seven groups and priority tiers cover all 68 canonical skills", () => {
   assert.deepEqual(Object.fromEntries(Object.entries(canonicalGroups.groups).map(([name, group]) => [name, group.skills.length])), {
     "software-development": 18,
     frontend: 15,
     backend: 12,
-    "specs-and-documentation": 12,
+    "specs-and-documentation": 13,
     design: 7,
     "llm-tools": 8,
     gamedev: 29
   });
   assert.deepEqual(canonicalGroups.groups["software-development"].skills, expectedUnion("frontend", "backend"));
   const { A, B, C } = canonicalPriorities.tiers;
-  assert.deepEqual([A.length, B.length, C.length], [20, 18, 29]);
+  assert.deepEqual([A.length, B.length, C.length], [21, 18, 29]);
   assert.deepEqual(C, canonicalGroups.groups.gamedev.skills);
   const registry = JSON.parse(fs.readFileSync(path.join(catalogRoot, "registry.json"), "utf8"));
   const allGroupSkills = new Set(Object.values(canonicalGroups.groups).flatMap((group) => group.skills));
-  assert.equal(registry.skills.length, 67);
-  assert.equal(allGroupSkills.size, 67);
+  assert.equal(registry.skills.length, 68);
+  assert.equal(allGroupSkills.size, 68);
   const allSkillNames = registry.skills.map((skill) => skill.name).sort();
   assert.deepEqual([...allGroupSkills].sort(), allSkillNames);
   assert.deepEqual([...A, ...B, ...C].sort(), allSkillNames);
@@ -313,7 +313,7 @@ test("gamedev installs all 29 pending bundles including whitepaper and nested re
   const names = expectedUnion("gamedev");
   const metadata = JSON.parse(fs.readFileSync(path.join(packageRoot, "registry/review-metadata.json"), "utf8"));
   assert.equal(names.length, 29);
-  assert.deepEqual([...names].sort(), metadata.skills.filter((skill) => skill.reviewStatus === "pending").map((skill) => skill.canonicalId).sort());
+  assert.deepEqual([...names].sort(), metadata.skills.filter((skill) => skill.group === "gamedev" && skill.reviewStatus === "pending").map((skill) => skill.canonicalId).sort());
   const result = await f.invoke(["add", "--group", "gamedev", "--json"]);
   assert.equal(result.exitCode, 0, result.stderr);
   assert.deepEqual(result.payload.selectedGroups, ["gamedev"]);
@@ -361,7 +361,7 @@ test("overlap, repeated groups, and interleaved individual skills deduplicate in
   assertInstalledBytes(f, [a, b, c]);
 });
 
-for (const [tier, argument, count] of [["A", "a", 20], ["B", "B", 18], ["C", "c", 29]]) {
+for (const [tier, argument, count] of [["A", "a", 21], ["B", "B", 18], ["C", "c", 29]]) {
   test(`tier ${tier} installs its ${count} exact skill bundles`, async (t) => {
     const f = await fixture(t);
     const names = canonicalPriorities.tiers[tier];

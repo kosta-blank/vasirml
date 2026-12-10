@@ -40,10 +40,10 @@ const backendFrontendSkills = [...new Set(["backend", "frontend"].flatMap((name)
 const expandedTierASkills = [...new Set([...tierANames, ...groupDefinitions.groups.frontend.skills])];
 const gamedevSkills = groupDefinitions.groups.gamedev.skills;
 const expectedNames = registry.skills.map((entry) => entry.name).sort();
-assert.equal(expectedNames.length, 67);
+assert.equal(expectedNames.length, 68);
 assert.equal(gamedevSkills.length, 29);
 assert.equal(combinedGroupSkills.length, expectedNames.length);
-assert.equal(tierANames.length, 20);
+assert.equal(tierANames.length, 21);
 assert.ok(fs.existsSync(archive));
 const hash = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const archiveBefore = hash(archive);
@@ -225,7 +225,7 @@ try {
     assert.equal(config.agents.profile, "frontend");
     for (const host of [".codex", ".claude"]) assert.equal(fs.realpathSync(path.join(groupProject, host, "skills")), fs.realpathSync(path.join(groupProject, ".agents", "skills")));
   });
-  check("gamedev installs all pending bundles including whitepaper and nested references", () => {
+  check("gamedev installs all pending gamedev bundles including whitepaper and nested references", () => {
     const installed = cliJson("add-gamedev", ["add", "--group", "gamedev"], gamedevProject);
     assert.deepEqual(installed.selectedGroups, ["gamedev"]);
     assert.deepEqual(installed.installedSkills, gamedevSkills);
@@ -299,7 +299,7 @@ try {
       assert.equal(skill.description, expected.description);
     }
   });
-  check("init installs only Tier A and supports explicit expansion to all 67", () => {
+  check("init installs only Tier A and supports explicit expansion to all 68", () => {
     assert.equal(hash(path.join(installRoot, "node_modules", "vasir-slim", "skill-priorities.json")), hash(path.join(sourceTree, "skill-priorities.json")));
     const initialized = cliJson("init", ["init"]);
     assert.equal(initialized.trackingMode, "selected");
@@ -379,7 +379,7 @@ try {
   });
   check("selected Core install and merged skill add/remove", () => {
     const core = coreNames;
-    assert.equal(core.length, 13);
+    assert.equal(core.length, 14);
     cliJson("add-core", ["add", ...core], coreProject);
     verifySkills(coreProject, core);
     const added = cliJson("add-foundations", ["add", "design-frontend-foundations"], coreProject);

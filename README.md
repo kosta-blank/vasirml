@@ -16,7 +16,7 @@ From the root of the Git project where you want skills, run:
 vasir init
 ```
 
-This installs the 20 base skills (Tier A) into `.agents/skills/`.
+This installs the 21 base skills (Tier A) into `.agents/skills/`. Start a new project by describing what you want to build. Codex or Claude uses `grill-me` to clarify the first useful outcome and carry your decisions into the spec. To run the underlying interview yourself, ask for the Idea interview in `plan-question-spec`.
 
 ## Add groups
 

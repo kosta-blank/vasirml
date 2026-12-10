@@ -35,6 +35,8 @@ Humans retain decisions about priorities, staffing, budgets, commitments, produc
 
 # 4. Lanes & Work Artifacts
 
+At a new-project kickoff, use `grill-me` when available, including for a new subproject in an established repository. Read the brief before drafting or building. Ask one question at a time about decisions that change the first useful outcome. Proceed directly when the brief settles the outcome or the owner delegates the choice. Honor a request to skip the interview and carry any unresolved decision into the handoff. Routine edits and reviews follow their usual workflow.
+
 Match the workflow and completion criteria to the request:
 
 - **Advice or review:** answer with evidence, implications, and actionable recommendations.

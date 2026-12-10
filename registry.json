@@ -672,6 +672,21 @@
       "entry": "SKILL.md"
     },
     {
+      "name": "grill-me",
+      "description": "Start a new project or subproject by interviewing the owner and carrying the first useful outcome into a spec. Use at kickoff or when asked to “grill me” on what to build. A complete brief can proceed directly. Routine edits and requested critiques of drafted specs follow their usual workflows.",
+      "category": "uncategorized",
+      "tags": [],
+      "version": "0.1.0",
+      "recommends": [],
+      "files": [
+        "SKILL.md",
+        "evals/scenarios.md",
+        "references/interview.md"
+      ],
+      "path": ".agents/skills/grill-me",
+      "entry": "SKILL.md"
+    },
+    {
       "name": "handoff-final-quality-gate",
       "description": "Independent evidence audit before substantial engineering work is declared complete, a milestone closes, or a release is handed off. Checks outcome proof, required reviews, documentation, acceptance, and remaining work; consumes existing evaluation results rather than designing or running evaluations.",
       "category": "uncategorized",

@@ -5,14 +5,14 @@
   "baselinePolicy": "Historical baseline hashes describe source/import bundles before review and portability changes. Current hashes describe this repository's final canonical bundles; historical hashes are provenance, not current-file acceptance checks.",
   "sourceReviewsCompleted": 39,
   "counts": {
-    "all": 67,
-    "core": 13,
+    "all": 68,
+    "core": 14,
     "optional": 39,
     "outside": 15,
     "explicitSelections": 7,
-    "files": 225,
+    "files": 228,
     "reviewed": 38,
-    "pendingReview": 29
+    "pendingReview": 30
   },
   "skills": [
     {
@@ -1445,6 +1445,33 @@
           "path": "SKILL.md",
           "bytes": 38110,
           "sha256": "8716fad5c29ea9d5753b795b535dd00f0cb5d5ecd92fd9badfcede1fd81a8531"
+        }
+      ]
+    },
+    {
+      "id": "grill-me",
+      "sourceId": "grill-me",
+      "origin": "original Vasir project kickoff skill",
+      "changeStatus": "custom-added",
+      "reviewStatus": "pending",
+      "summary": "Use the existing plan-question-spec idea interview at kickoff and carry the first use, scope cut, and acceptance example into the project spec. A selective install can run it on its own.",
+      "consolidatedFrom": [],
+      "bundleSha256": "da66098e1655c2edb4bcfb81443ff78ba7122a645814240228aa898cba1c913a",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3512,
+          "sha256": "b73e9feccc643d420573aa081cbbb072c167ead4eed26eea4ba6b478b4b3c94e"
+        },
+        {
+          "path": "evals/scenarios.md",
+          "bytes": 2986,
+          "sha256": "26f2bc229e223baab9f8d73d2d3725568657b5ff2a711720d4dd3792e8499f3b"
+        },
+        {
+          "path": "references/interview.md",
+          "bytes": 2983,
+          "sha256": "d71992294be884a08bf89bf7713081e3c1cec714a6af46b8889197a340000009"
         }
       ]
     },

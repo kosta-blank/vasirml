@@ -57,8 +57,8 @@ test("repo eval wrapper reports that all catalog skills lack built-in suites", (
     HOME: homeDirectory, USERPROFILE: homeDirectory, INIT_CWD: REPO_ROOT, NO_COLOR: "1"
   });
   assert.equal(commandResult.status, 1);
-  assert.match(commandResult.stderr, /Eval-Ready Skills \(0\/67\)/i);
-  assert.match(commandResult.stderr, /Missing Built-In Evals \(67\/67\)/i);
+  assert.match(commandResult.stderr, /Eval-Ready Skills \(0\/68\)/i);
+  assert.match(commandResult.stderr, /Missing Built-In Evals \(68\/68\)/i);
   assert.match(commandResult.stderr, /agents-creating-folder-agents/i);
   assert.match(commandResult.stderr, /code-fixing-bugs/i);
 });

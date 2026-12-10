@@ -64,6 +64,7 @@
     "specs-and-documentation": {
       "description": "Clarify work, keep specs and plans current, define and implement software proof gates, audit handoffs, and document the system and its evidence.",
       "skills": [
+        "grill-me",
         "plan-question-spec",
         "plan-maintain-work-spec",
         "plan-project-milestones",
