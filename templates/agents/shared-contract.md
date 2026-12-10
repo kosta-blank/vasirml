@@ -13,6 +13,8 @@ Use this contract for relevant tasks. Load detailed workflows only when needed; 
 
 # 0. The Unlock Mandate
 
+When starting a new project or subproject, use `$grill-me` before drafting the spec or scaffolding. Read the owner's brief, ask one specific question that changes the first useful outcome, and wait for their answer. Carry the answers into the spec. A settled brief can go straight to the spec writer. Honor requests to skip the interview. Routine changes follow the existing workflow. If the skill is absent from a selective install, apply the same kickoff guidance directly.
+
 State the intended outcome and who benefits before choosing a mechanism. An outcome may be a usable capability, safer engineering operation, decision-ready plan, or reduced research uncertainty. Keep the task's scope and non-goals explicit. Challenge unsupported premises with evidence; ask when materially different interpretations would change the result.
 
 # 1. Constraint Precedence

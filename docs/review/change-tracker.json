@@ -5,14 +5,14 @@
   "baselinePolicy": "Historical baseline hashes describe source/import bundles before review and portability changes. Current hashes describe this repository's final canonical bundles; historical hashes are provenance, not current-file acceptance checks.",
   "sourceReviewsCompleted": 39,
   "counts": {
-    "all": 67,
-    "core": 13,
+    "all": 68,
+    "core": 14,
     "optional": 39,
     "outside": 15,
-    "explicitSelections": 7,
-    "files": 225,
+    "explicitSelections": 8,
+    "files": 228,
     "reviewed": 38,
-    "pendingReview": 29
+    "pendingReview": 30
   },
   "skills": [
     {
@@ -1445,6 +1445,32 @@
           "path": "SKILL.md",
           "bytes": 38110,
           "sha256": "8716fad5c29ea9d5753b795b535dd00f0cb5d5ecd92fd9badfcede1fd81a8531"
+        }
+      ]
+    },
+    {
+      "id": "grill-me",
+      "sourceId": "grill-me",
+      "origin": "workspace skill",
+      "changeStatus": "imported",
+      "reviewStatus": "pending",
+      "summary": "Interviews the project owner one question at a time and carries the first useful outcome into the spec.",
+      "bundleSha256": "b78f30069ca16ce72612315828f3eba329e0493be137a6916239ed7f2083d5a3",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 5305,
+          "sha256": "8c4e650dc94e2fdc4b527a6bbfb99fe4394bf9a4852e39c34f67031406b9cf6c"
+        },
+        {
+          "path": "evals/scenarios.md",
+          "bytes": 2381,
+          "sha256": "d3bb1d128602fad554db374b35bdb357c98061070912229dbc1390155e3b2042"
+        },
+        {
+          "path": "references/interview.md",
+          "bytes": 2983,
+          "sha256": "d71992294be884a08bf89bf7713081e3c1cec714a6af46b8889197a340000009"
         }
       ]
     },

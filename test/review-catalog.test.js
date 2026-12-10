@@ -9,12 +9,12 @@ const readJson = (name) => JSON.parse(fs.readFileSync(new URL(name, reviewRoot),
 test("public review catalog and tracker retain pending status without invented completion dates", () => {
   for (const document of [readJson("catalog.json"), readJson("change-tracker.json")]) {
     assert.equal(document.sourceReviewsCompleted, 39);
-    assert.equal(document.counts.all, 67);
-    assert.equal(document.counts.files, 225);
+    assert.equal(document.counts.all, 68);
+    assert.equal(document.counts.files, 228);
     assert.equal(document.counts.reviewed, 38);
-    assert.equal(document.counts.pendingReview, 29);
+    assert.equal(document.counts.pendingReview, 30);
     const pending = document.skills.filter((skill) => skill.reviewStatus === "pending");
-    assert.equal(pending.length, 29);
+    assert.equal(pending.length, 30);
     for (const skill of pending) {
       assert.equal(skill.changeStatus, "imported", skill.id);
       assert.equal("reviewCompletedOn" in skill, false, skill.id);

@@ -1,8 +1,8 @@
 # Canonical skill catalog
 
-There are 67 active skills. The existing reviewed set has 38 skills; the 29 restored source imports are pending review. Use these canonical identifiers with `vasir add`.
+There are 68 active skills. The existing reviewed set has 38 skills; 30 skills are pending review. Use these canonical identifiers with `vasir add`.
 
-## all active skills (67)
+## all active skills (68)
 
 - `agents-creating-folder-agents`
 - `art-direction-defining-game-art`
@@ -45,6 +45,7 @@ There are 67 active skills. The existing reviewed set has 38 skills; the 29 rest
 - `game-proof-auditing-first-playable-comprehension`
 - `game-qa`
 - `game-tuning-economy-progression`
+- `grill-me`
 - `handoff-final-quality-gate`
 - `ops-maintain-incident-postmortem`
 - `persona-selecting`
@@ -72,10 +73,11 @@ There are 67 active skills. The existing reviewed set has 38 skills; the 29 rest
 - `whitepaper-analyze-mmo-whitepaper`
 - `writing-response-quality-style-guide`
 
-### Source imports pending review (29)
+### Source imports pending review (30)
 
 These imported skills are available for installation and are pending review. Their source content is preserved; the canonical IDs normalize source separators for directory and CLI use.
 
+- `grill-me`
 - `art-direction-defining-game-art`
 - `code-threejs-rapier-performance`
 - `design-designing-end-screen`
@@ -150,14 +152,14 @@ These imported skills are available for installation and are pending review. The
 
 ## Named installation groups
 
-Fresh `vasir init` installs the 20 Tier A skills. Use `vasir add --tier A`, `vasir add --tier B`, or `vasir add --tier C` to select a priority tier directly; add `--replace` when its skills are already installed. Groups organize domains; tiers express frequency of use. Each non-game group includes its Tier A and Tier B members. Tier C is the unchanged game catalog. Shared skills have one canonical file and install once. Software development is the union of frontend and backend.
+Fresh `vasir init` installs the 21 Tier A skills. Use `vasir add --tier A`, `vasir add --tier B`, or `vasir add --tier C` to select a priority tier directly; add `--replace` when its skills are already installed. Groups organize domains; tiers express frequency of use. Each non-game group includes its Tier A and Tier B members. Tier C is the unchanged game catalog. Shared skills have one canonical file and install once. Software development is the union of frontend and backend.
 
 | Group | Skills | Install |
 | --- | ---: | --- |
 | `software-development` | 18 | `vasir add --group software-development` |
 | `frontend` | 15 | `vasir add --group frontend` |
 | `backend` | 12 | `vasir add --group backend` |
-| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation` |
+| `specs-and-documentation` | 13 | `vasir add --group specs-and-documentation` |
 | `design` | 7 | `vasir add --group design` |
 | `llm-tools` | 8 | `vasir add --group llm-tools` |
 | `gamedev` | 29 | `vasir add --group gamedev` |
@@ -224,10 +226,11 @@ Service architecture, APIs, performance, infrastructure, security, verification,
 - `plan-question-spec-infra`
 - `ops-maintain-incident-postmortem`
 
-### specs-and-documentation (12 skills)
+### specs-and-documentation (13 skills)
 
 Clarify work, keep specs and plans current, define and implement software proof gates, audit handoffs, and document the system and its evidence.
 
+- `grill-me`
 - `plan-question-spec`
 - `plan-maintain-work-spec`
 - `plan-project-milestones`

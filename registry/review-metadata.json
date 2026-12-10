@@ -8,6 +8,7 @@
       "id": "decide",
       "name": "Decide & coordinate",
       "skills": [
+        "grill-me",
         "plan-question-spec",
         "plan-maintain-work-spec",
         "plan-project-milestones",
@@ -255,6 +256,19 @@
     }
   ],
   "skills": [
+    {
+      "id": "grill-me",
+      "canonicalId": "grill-me",
+      "sourceId": "grill-me",
+      "label": "Project kickoff interview",
+      "tier": "Core",
+      "tierBasis": "explicit-selection",
+      "group": "decide",
+      "reviewStatus": "pending",
+      "origin": "workspace skill",
+      "changeStatus": "imported",
+      "summary": "Interviews the project owner one question at a time and carries the first useful outcome into the spec."
+    },
     {
       "id": "agents-creating-folder-agents",
       "sourceId": "agents__creating-folder-agents",
