@@ -5,6 +5,8 @@ description: Start a new project or subproject by interviewing the owner and car
 
 # Grill me
 
+If the owner hasn’t named a project or pointed to a brief, ask only “What would you like to build?” and wait. During the interview, ask one short question about one thing, in everyday words. If the owner asks you to rephrase, ask the same thing more simply without adding choices or a second question.
+
 Read the request, the closest project brief, and any supplied examples. Can you already identify who benefits, what they will do first, what can wait, and an example that distinguishes success from failure? A settled brief needs zero questions. Carry those answers into the authorized next step.
 
 ## Run one interview

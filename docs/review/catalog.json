@@ -2042,18 +2042,18 @@
       "canonicalId": "grill-me",
       "description": "Start a new project or subproject by interviewing the owner and carrying the first useful outcome into a spec. Use at kickoff or when asked to “grill me” on what to build. A complete brief can proceed directly. Routine edits and requested critiques of drafted specs follow their usual workflows.",
       "skillPath": "../../.agents/skills/grill-me/SKILL.md",
-      "mainWords": 533,
-      "bundleSha256": "da66098e1655c2edb4bcfb81443ff78ba7122a645814240228aa898cba1c913a",
+      "mainWords": 588,
+      "bundleSha256": "a130ffe014d3ec458eea70c2dfbbc572b7ee5c5f873a6094af47104da424a2d0",
       "files": [
         {
           "path": "SKILL.md",
-          "bytes": 3512,
-          "sha256": "b73e9feccc643d420573aa081cbbb072c167ead4eed26eea4ba6b478b4b3c94e"
+          "bytes": 3821,
+          "sha256": "f7e30419aa675d3af0b0e514ae527106c2474bdaef9e6877034cad2eb8694edf"
         },
         {
           "path": "evals/scenarios.md",
-          "bytes": 2986,
-          "sha256": "26f2bc229e223baab9f8d73d2d3725568657b5ff2a711720d4dd3792e8499f3b"
+          "bytes": 3331,
+          "sha256": "fe437c02c891fae5de652580254a5bb120a2f9b5d60ae1728452721fdab54e30"
         },
         {
           "path": "references/interview.md",

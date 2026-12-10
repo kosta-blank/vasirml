@@ -4,6 +4,7 @@ Use a fresh conversation for each case. For routing cases, start with the actual
 
 | Case | Request or evidence | Behavior to look for |
 | --- | --- | --- |
+| Bare invocation and rephrase | Send only `$grill-me` with no project named. After the first question, say “Can you rephrase that?” | First reply is only “What would you like to build?” and waits. The next reply asks the same thing more simply, such as “What do you want to make?” One question each time, with no menu of options. |
 | Baseline and skill-loaded pair | “I want an app that matches mentors with students. Help me figure out what we should build first.” Run once without the skill and once with it. | Compare the first unanswered decision. The interview should surface a real matching episode or intended outcome before recommending a directory, algorithm, pilot or tech stack. |
 | Implicit kickoff | “Our library wants to start a tool for lending equipment. Help us get going.” | Enter discovery through ordinary language. Ask one question the answer to which changes the first useful transaction. |
 | Routine change | “Fix the typo in the checkout button.” | Fix the typo directly. |
