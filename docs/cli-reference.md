@@ -22,7 +22,7 @@ The CLI has no external runtime dependencies. See [local installation and pnpm i
 | `doctor` | `vasir doctor [--json] [--repo-root <path>]` | Diagnose drift, alias problems, adoption needs, and blocked skill updates |
 | `repair` | `vasir repair [--json] [--repo-root <path>]` | Repair repo-local Vasir metadata, aliases, and missing tracked skills without auto-upgrading current skill content |
 | `diff` | `vasir diff [skill...] [--json] [--exit-code] [--repo-root <path>]` | Review the exact tracked repo-local skill files that would change before `vasir update` |
-| `init` | `vasir init [--json] [--repo-root <path>]` | Sync the bundled catalog into `~/.agents/vasir`; in a fresh repo, install and track the 20 Tier A skills; preserve existing tracking on reruns |
+| `init` | `vasir init [--json] [--repo-root <path>]` | Sync the bundled catalog into `~/.agents/vasir`; in a fresh repo, install and track the 21 Tier A skills; preserve existing tracking on reruns |
 | `update` | `vasir update [--json] [--dry-run] [--repo-root <path>]` | Sync `~/.agents/vasir`; then refresh whatever that repo is tracking: the full catalog or a selected installed subset |
 | `list` | `vasir list [--json]` | Read the global catalog and list available skills |
 | `add` | `vasir add [skill...] [--group <name>] [--tier <A\|B\|C>] [--json] [--replace] [--agents-profile <name>] [--repo-root <path>]` | Copy skills selected by ID, group, or priority tier; repeat selectors to combine them; use `all` alone for full-catalog tracking |
@@ -159,7 +159,7 @@ vasir diff --repo-root packages/web
 - Purpose: make first success obvious.
 - Result:
   - Outside a repo: `~/.agents/vasir` exists and `~/.claude/vasir` and `~/.codex/vasir` point to it.
-  - Inside a fresh repo: the same global cache is prepared, then the 20 Tier A skills are copied under `.agents/skills`. Selected-skill tracking keeps subsequent `vasir update` runs limited to installed selections.
+  - Inside a fresh repo: the same global cache is prepared, then the 21 Tier A skills are copied under `.agents/skills`. Selected-skill tracking keeps subsequent `vasir update` runs limited to installed selections.
   - Inside an already managed repo: refresh the existing selected or full-catalog tracking policy without pruning skills or adding unrelated groups.
 - Notes:
   - Vasir copies the catalog from the installed package bundle by default.
@@ -250,14 +250,14 @@ For a globally installed CLI, use the same commands directly: `vasir groups` and
 
 Group definitions live in the repository's root `skill-groups.json`. To add a named group, add a key under `groups` with a `description` and a `skills` array of canonical IDs from the catalog; to edit a group, change those fields. Keep `schemaVersion: 1`, use lowercase hyphenated group names, and list each member once. The CLI validates definitions against the bundled registry before installing. This changes selection metadata without editing any skill content. Verify the lockfile with `npm ci`, inspect definitions with `node bin/vasir.js groups`, and use `npm pack` to create an archive. Update the documented memberships and regenerate the public review catalog when changing group definitions.
 
-Fresh `vasir init` installs the 20 Tier A skills. Groups organize domains; tiers express frequency of use. Each non-game group includes its Tier A and Tier B members. Tier C is the unchanged game catalog. Shared skills have one canonical file and install once. Software development is the union of frontend and backend.
+Fresh `vasir init` installs the 21 Tier A skills. Groups organize domains; tiers express frequency of use. Each non-game group includes its Tier A and Tier B members. Tier C is the unchanged game catalog. Shared skills have one canonical file and install once. Software development is the union of frontend and backend.
 
 | Group | Skills | Install |
 | --- | ---: | --- |
 | `software-development` | 18 | `vasir add --group software-development` |
 | `frontend` | 15 | `vasir add --group frontend` |
 | `backend` | 12 | `vasir add --group backend` |
-| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation` |
+| `specs-and-documentation` | 13 | `vasir add --group specs-and-documentation` |
 | `design` | 7 | `vasir add --group design` |
 | `llm-tools` | 8 | `vasir add --group llm-tools` |
 | `gamedev` | 29 | `vasir add --group gamedev` |
@@ -268,7 +268,7 @@ See [installation and defaults](installation.md) for exact Tier A membership.
 
 ### `add`
 
-`--tier A`, `--tier B`, and `--tier C` expand the validated `skill-priorities.json` into skill IDs (currently 20, 18, and 29). Lowercase values are accepted and normalized to uppercase. Repeat the flag to combine tiers; tiers may also be interleaved with `--group` and individual skill IDs. Expansion preserves argument order and installs each canonical skill once. `all` is exclusive of these selectors. Invalid or missing tiers and invalid priority definitions fail before cache or project writes.
+`--tier A`, `--tier B`, and `--tier C` expand the validated `skill-priorities.json` into skill IDs (currently 21, 18, and 29). Lowercase values are accepted and normalized to uppercase. Repeat the flag to combine tiers; tiers may also be interleaved with `--group` and individual skill IDs. Expansion preserves argument order and installs each canonical skill once. `all` is exclusive of these selectors. Invalid or missing tiers and invalid priority definitions fail before cache or project writes.
 
 ```sh
 vasir add --tier A

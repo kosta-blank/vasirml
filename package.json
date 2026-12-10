@@ -2,7 +2,7 @@
   "bin": {
     "vasir": "./bin/vasir.js"
   },
-  "description": "Local Vasir CLI with 67 canonical skills, including a gamedev group",
+  "description": "Local Vasir CLI with 68 canonical skills, including a gamedev group",
   "engines": {
     "node": "^18.20.0 || >=20.10.0"
   },

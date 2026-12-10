@@ -4,20 +4,21 @@
   "tierPolicy": "Core, Optional and Outside pack describe selection recommendations. Explicit selections are recorded separately from shortlist and coordinator recommendations. These tiers do not install skills or select AGENTS profiles.",
   "sourceReviewsCompleted": 39,
   "counts": {
-    "all": 67,
-    "core": 13,
+    "all": 68,
+    "core": 14,
     "optional": 39,
     "outside": 15,
     "explicitSelections": 7,
-    "files": 225,
+    "files": 228,
     "reviewed": 38,
-    "pendingReview": 29
+    "pendingReview": 30
   },
   "groups": [
     {
       "id": "decide",
       "name": "Decide & coordinate",
       "skills": [
+        "grill-me",
         "plan-question-spec",
         "plan-maintain-work-spec",
         "plan-project-milestones",
@@ -2023,6 +2024,41 @@
           "path": "SKILL.md",
           "bytes": 38110,
           "sha256": "8716fad5c29ea9d5753b795b535dd00f0cb5d5ecd92fd9badfcede1fd81a8531"
+        }
+      ]
+    },
+    {
+      "id": "grill-me",
+      "sourceId": "grill-me",
+      "label": "Project kickoff interview",
+      "tier": "Core",
+      "tierBasis": "coordinator-recommendation",
+      "group": "decide",
+      "reviewStatus": "pending",
+      "origin": "original Vasir project kickoff skill",
+      "changeStatus": "custom-added",
+      "summary": "Use the existing plan-question-spec idea interview at kickoff and carry the first use, scope cut, and acceptance example into the project spec. A selective install can run it on its own.",
+      "consolidatedFrom": [],
+      "canonicalId": "grill-me",
+      "description": "Start a new project or subproject by interviewing the owner and carrying the first useful outcome into a spec. Use at kickoff or when asked to “grill me” on what to build. A complete brief can proceed directly. Routine edits and requested critiques of drafted specs follow their usual workflows.",
+      "skillPath": "../../.agents/skills/grill-me/SKILL.md",
+      "mainWords": 588,
+      "bundleSha256": "a130ffe014d3ec458eea70c2dfbbc572b7ee5c5f873a6094af47104da424a2d0",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3821,
+          "sha256": "f7e30419aa675d3af0b0e514ae527106c2474bdaef9e6877034cad2eb8694edf"
+        },
+        {
+          "path": "evals/scenarios.md",
+          "bytes": 3331,
+          "sha256": "fe437c02c891fae5de652580254a5bb120a2f9b5d60ae1728452721fdab54e30"
+        },
+        {
+          "path": "references/interview.md",
+          "bytes": 2983,
+          "sha256": "d71992294be884a08bf89bf7713081e3c1cec714a6af46b8889197a340000009"
         }
       ]
     },

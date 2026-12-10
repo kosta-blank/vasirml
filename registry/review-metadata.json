@@ -8,6 +8,7 @@
       "id": "decide",
       "name": "Decide & coordinate",
       "skills": [
+        "grill-me",
         "plan-question-spec",
         "plan-maintain-work-spec",
         "plan-project-milestones",
@@ -529,6 +530,20 @@
       "historicalBaselineBundleSha256": "99aea8ccf79728afed17ec5daf129f413a111ffaeeab2d26657486ec5b51592a",
       "consolidatedFrom": [],
       "canonicalId": "explaining-creating-interactive-articles"
+    },
+    {
+      "id": "grill-me",
+      "sourceId": "grill-me",
+      "label": "Project kickoff interview",
+      "tier": "Core",
+      "tierBasis": "coordinator-recommendation",
+      "group": "decide",
+      "reviewStatus": "pending",
+      "origin": "original Vasir project kickoff skill",
+      "changeStatus": "custom-added",
+      "summary": "Use the existing plan-question-spec idea interview at kickoff and carry the first use, scope cut, and acceptance example into the project spec. A selective install can run it on its own.",
+      "consolidatedFrom": [],
+      "canonicalId": "grill-me"
     },
     {
       "id": "handoff-final-quality-gate",

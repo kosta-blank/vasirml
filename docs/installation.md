@@ -42,7 +42,7 @@ These commands work in macOS Terminal and Windows PowerShell:
 
 | Tier | Skills | Install |
 | --- | ---: | --- |
-| A: frequent | 20 | `vasir add --tier A` |
+| A: frequent | 21 | `vasir add --tier A` |
 | B: occasional | 18 | `vasir add --tier B` |
 | C: game development | 29 | `vasir add --tier C` |
 
@@ -61,14 +61,14 @@ The tier definition comes from `skill-priorities.json`. Adding a tier retains ot
 
 ## Install groups
 
-Fresh `vasir init` installs the 20 Tier A skills. Groups organize domains; tiers express frequency of use. Each non-game group includes its Tier A and Tier B members. Tier C is the unchanged game catalog. Shared skills have one canonical file and install once. Software development is the union of frontend and backend.
+Fresh `vasir init` installs the 21 Tier A skills. Groups organize domains; tiers express frequency of use. Each non-game group includes its Tier A and Tier B members. Tier C is the unchanged game catalog. Shared skills have one canonical file and install once. Software development is the union of frontend and backend.
 
 | Group | Skills | Install |
 | --- | ---: | --- |
 | `software-development` | 18 | `vasir add --group software-development` |
 | `frontend` | 15 | `vasir add --group frontend` |
 | `backend` | 12 | `vasir add --group backend` |
-| `specs-and-documentation` | 12 | `vasir add --group specs-and-documentation` |
+| `specs-and-documentation` | 13 | `vasir add --group specs-and-documentation` |
 | `design` | 7 | `vasir add --group design` |
 | `llm-tools` | 8 | `vasir add --group llm-tools` |
 | `gamedev` | 29 | `vasir add --group gamedev` |
@@ -87,7 +87,7 @@ Inspect `vasir diff` and reconcile edited skills before retrying a blocked repla
 
 Profiles are separate from groups. `frontend`, `backend`, `ios`, and `generic` profiles shape root AGENTS/CLAUDE contracts. There is no dedicated iOS skill group in this catalog. `vasir agents sync --profile ios` selects the iOS contract profile.
 
-## What init installs: Tier A (20)
+## What init installs: Tier A (21)
 
 - `code-auditing`
 - `code-crafting-dev-ux`
@@ -101,6 +101,7 @@ Profiles are separate from groups. `frontend`, `backend`, `ios`, and `generic` p
 - `eval-design-proof-gates`
 - `eval-implement-proof-gate`
 - `explaining-creating-interactive-articles`
+- `grill-me`
 - `handoff-final-quality-gate`
 - `plan-maintain-work-spec`
 - `plan-prepare-goal`

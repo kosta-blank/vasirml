@@ -120,17 +120,17 @@ test("built registry file inventories match checked-in skill files", () => {
   }
 });
 
-test("catalog inventories 67 canonical skills with complete and pending reviews", () => {
+test("catalog inventories 68 canonical skills with complete and pending reviews", () => {
   const registry = buildRegistry();
   const metadata = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "registry", "review-metadata.json"), "utf8"));
-  assert.equal(registry.skills.length, 67);
-  assert.equal(new Set(registry.skills.map((skill) => skill.name)).size, 67);
-  assert.equal(registry.skills.reduce((count, skill) => count + skill.files.length, 0), 225);
+  assert.equal(registry.skills.length, 68);
+  assert.equal(new Set(registry.skills.map((skill) => skill.name)).size, 68);
+  assert.equal(registry.skills.reduce((count, skill) => count + skill.files.length, 0), 228);
   assert.equal(metadata.sourceReviewsCompleted, 39);
   assert.equal(metadata.skills.filter((skill) => skill.reviewStatus === "complete").length, 38);
-  assert.equal(metadata.skills.filter((skill) => skill.reviewStatus === "pending").length, 29);
+  assert.equal(metadata.skills.filter((skill) => skill.reviewStatus === "pending").length, 30);
   assert.deepEqual(metadata.skills.map((skill) => skill.canonicalId).sort(), registry.skills.map((skill) => skill.name).sort());
-  for (const [status, expectedFiles] of [["complete", 81], ["pending", 144]]) {
+  for (const [status, expectedFiles] of [["complete", 81], ["pending", 147]]) {
     const names = new Set(metadata.skills.filter((skill) => skill.reviewStatus === status).map((skill) => skill.canonicalId));
     assert.equal(registry.skills.filter((skill) => names.has(skill.name)).reduce((count, skill) => count + skill.files.length, 0), expectedFiles);
   }
